@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DRAFT, not proposed yet. Sketch of the smallest backward-compatible additions to
+  ext-background-effect-v1 that would let a compositor render "liquid glass" for
+  surfaces over the desktop. Only the deltas against version 1 are shown.
+  See ../README.md, section "Minimal protocol extension".
+
+  Derived from ext-background-effect-v1 (MIT); its copyright and permission
+  notice is in ../poc/protocols/ext-background-effect-v1.xml and applies here.
+-->
+<protocol name="ext_background_effect_v1">
+
+  <interface name="ext_background_effect_manager_v1" version="2">
+    <enum name="capability" bitfield="true">
+      <entry name="blur" value="1"/>
+      <entry name="shapes" value="2" since="2"
+             summary="rounded-rect shapes with anti-aliased edges"/>
+      <entry name="refraction" value="4" since="2"
+             summary="edge refraction (lensing) of the background"/>
+    </enum>
+  </interface>
+
+  <interface name="ext_background_effect_surface_v1" version="2">
+
+    <!-- Clarification for all versions: the blur region and the shapes are in
+         surface-local coordinates, i.e. relative to the wl_surface origin, not to the
+         xdg_surface window geometry. Subsurfaces are supported like any wl_surface. -->
+
+    <enum name="error">
+      <entry name="surface_destroyed" value="0"/>
+      <entry name="invalid_shape" value="1" since="2"
+             summary="negative size or radius larger than half the shortest side"/>
+    </enum>
+
+    <request name="set_shapes" since="2">
+      <description summary="set the effect area as a list of rounded rectangles">
+        Replaces the blur region with the shapes added by add_rounded_rect since the
+        last set_shapes. The effect area is the union of the shapes, with smooth
+        blending between shapes that are closer than the blend radius. Edges are
+        anti-aliased by the compositor. A capsule is a rounded rect whose radius is half
+        its height.
+
+        Double-buffered, applied on wl_surface.commit. set_blur_region resets it.
+      </description>
+      <arg name="blend_radius" type="fixed"
+           summary="smooth-union radius in surface-local units, 0 for a hard union"/>
+    </request>
+
+    <request name="add_rounded_rect" since="2">
+      <arg name="x" type="fixed"/>
+      <arg name="y" type="fixed"/>
+      <arg name="width" type="fixed"/>
+      <arg name="height" type="fixed"/>
+      <arg name="radius_top_left" type="fixed"/>
+      <arg name="radius_top_right" type="fixed"/>
+      <arg name="radius_bottom_right" type="fixed"/>
+      <arg name="radius_bottom_left" type="fixed"/>
+    </request>
+
+    <enum name="blur_strength" since="2">
+      <entry name="default" value="0" summary="compositor default"/>
+      <entry name="light" value="1" summary="light frosting, background stays legible"/>
+      <entry name="strong" value="2" summary="heavy blur, background unreadable"/>
+    </enum>
+
+    <request name="set_blur_strength" since="2">
+      <description summary="hint for the amount of blur">
+        A hint. The compositor maps it to its own blur settings and may ignore it.
+        Double-buffered.
+      </description>
+      <arg name="strength" type="uint" enum="blur_strength"/>
+    </request>
+
+    <request name="set_refraction" since="2">
+      <description summary="bend the background near the shape edges">
+        Requires the refraction capability and set_shapes. The background under each
+        shape is displaced along the shape normal by a convex bezel profile that depends
+        only on the distance from the edge: zero at bezel_width and beyond, maximum at
+        the edge. strength scales the displacement (0 disables refraction, 1 is the
+        compositor's reference glass). The exact profile, chromatic aberration and any
+        clamping are compositor policy. Double-buffered.
+      </description>
+      <arg name="bezel_width" type="fixed" summary="in surface-local units"/>
+      <arg name="strength" type="fixed"/>
+    </request>
+
+  </interface>
+</protocol>

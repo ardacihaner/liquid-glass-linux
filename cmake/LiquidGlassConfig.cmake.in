@@ -1,0 +1,50 @@
+# LiquidGlass CMake package.
+#
+#   find_package(LiquidGlass REQUIRED)
+#   target_link_libraries(app PRIVATE LiquidGlass::LiquidGlass)
+#
+# Provides:
+#   LiquidGlass::LiquidGlass     the library (LiquidGlass::setup()) and headers
+#   LiquidGlass_QML_IMPORT_DIR   directory that contains the LiquidGlass module
+#   LiquidGlass_DATA_DIR         fonts and templates
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(Qt6 COMPONENTS Gui Quick)
+
+set_and_check(LiquidGlass_INCLUDE_DIR "@PACKAGE_CMAKE_INSTALL_INCLUDEDIR@")
+set_and_check(LiquidGlass_LIB_DIR "@PACKAGE_CMAKE_INSTALL_LIBDIR@")
+set_and_check(LiquidGlass_QML_IMPORT_DIR "@PACKAGE_LIQUIDGLASS_INSTALL_QMLDIR@")
+set_and_check(LiquidGlass_DATA_DIR "@PACKAGE_LIQUIDGLASS_INSTALL_DATADIR@")
+
+if(NOT TARGET LiquidGlass::LiquidGlass)
+    add_library(LiquidGlass::LiquidGlass SHARED IMPORTED)
+    set_target_properties(LiquidGlass::LiquidGlass PROPERTIES
+        IMPORTED_LOCATION "${LiquidGlass_LIB_DIR}/libliquidglass.so.@PROJECT_VERSION_MAJOR@"
+        IMPORTED_SONAME "libliquidglass.so.@PROJECT_VERSION_MAJOR@"
+        INTERFACE_INCLUDE_DIRECTORIES "${LiquidGlass_INCLUDE_DIR}"
+        INTERFACE_LINK_LIBRARIES "Qt6::Gui")
+endif()
+
+# The QML plugin, under the name in the module's qmldir. Qt's import scan
+# looks it up; it links only static plugins, so this one is loaded at run time.
+if(NOT TARGET liquidglassplugin)
+    add_library(liquidglassplugin MODULE IMPORTED)
+    set_target_properties(liquidglassplugin PROPERTIES
+        IMPORTED_LOCATION "${LiquidGlass_QML_IMPORT_DIR}/LiquidGlass/libliquidglassplugin.so")
+endif()
+
+if(NOT TARGET liquidglasscontrols)
+    add_library(liquidglasscontrols MODULE IMPORTED)
+    set_target_properties(liquidglasscontrols PROPERTIES
+        IMPORTED_LOCATION "${LiquidGlass_QML_IMPORT_DIR}/LiquidGlass/Controls/libliquidglasscontrols.so")
+endif()
+
+# Qt Creator and qmlls find the module through QML_IMPORT_PATH.
+if(NOT LiquidGlass_QML_IMPORT_DIR IN_LIST QML_IMPORT_PATH)
+    list(APPEND QML_IMPORT_PATH "${LiquidGlass_QML_IMPORT_DIR}")
+    set(QML_IMPORT_PATH "${QML_IMPORT_PATH}" CACHE STRING "QML import paths" FORCE)
+endif()
+
+check_required_components(LiquidGlass)

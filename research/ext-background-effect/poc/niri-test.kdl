@@ -1,0 +1,27 @@
+// Minimal niri config for the glassdemo scene (nested, winit backend).
+// XRAY_DEFAULT is replaced by run_niri.sh: "true" = niri default (wallpaper only),
+// "false" = blur everything below.
+output "winit" {
+    scale 1
+}
+prefer-no-csd
+hotkey-overlay { skip-at-startup; }
+animations { off; }
+layout {
+    focus-ring { off; }
+    border { off; }
+    shadow { off; }
+}
+blur {
+    // niri defaults: passes 3, offset 3, noise 0.02, saturation 1.5
+}
+window-rule {
+    match app-id="^glassdemo"
+    open-floating true
+    default-floating-position x=420 y=160 relative-to="top-left"
+    background-effect { xray XRAY_DEFAULT; }
+}
+layer-rule {
+    match namespace="^dock$"
+    background-effect { xray XRAY_DEFAULT; }
+}
