@@ -41,9 +41,9 @@ CatalogPage {
 
         SettingRow { label: qsTr("Wi-Fi"); iconName: "network-wireless"; tint: "#007aff"; value: qsTr("Home") }
         SettingRow { label: qsTr("Bluetooth"); iconName: "network-bluetooth"; tint: "#007aff"; value: qsTr("On") }
-        SettingRow { label: qsTr("Network"); iconName: "preferences-system-network"; tint: "#007aff" }
+        SettingRow { label: qsTr("Network"); iconName: "preferences-system-network-symbolic"; tint: "#007aff" }
         SettingRow { label: qsTr("Notifications"); iconName: "preferences-desktop-notification"; tint: "#ff3b30" }
-        SettingRow { label: qsTr("Sound"); iconName: "preferences-desktop-sound"; tint: "#ff2d55" }
+        SettingRow { label: qsTr("Sound"); iconName: "audio-volume-high-symbolic"; tint: "#ff2d55" }
         SettingRow { label: qsTr("Focus"); iconName: "im-user"; tint: "#5856d6"; toggle: true; toggled: true }
         SettingRow { label: qsTr("Screen Time"); iconName: "chronometer"; tint: "#5856d6"; toggle: true }
     }

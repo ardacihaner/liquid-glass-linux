@@ -41,6 +41,8 @@ scripts/screenshot.sh shot.png build/bin/liquidglass-catalog --page buttons --ap
   `kcalc`, `systemsettings`). For screenshots of such applications, run them
   in a nested KWin with their own D-Bus (`dbus-run-session`); Dolphin is
   single-instance per session.
+- README screenshots: `scripts/readme-screenshots.sh` regenerates
+  `docs/screenshots` (all in headless KWin sessions).
 - Test install: `cmake --install build --prefix <scratch dir>`, then
   `<prefix>/bin/liquid-glass new-app x <dir>` and build it.
 

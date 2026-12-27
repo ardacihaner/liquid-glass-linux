@@ -265,7 +265,7 @@ ApplicationWindow {
             ToolButton {
                 id: appearanceButton
                 anchors.centerIn: parent
-                icon.name: Theme.dark ? "weather-clear-night" : "weather-clear-symbolic"
+                icon.name: Theme.dark ? "weather-clear-night-symbolic" : "weather-clear-symbolic"
                 onClicked: appearanceMenu.popup(appearanceButton, 0, appearanceButton.height + 8)
                 ToolTip.text: qsTr("Appearance")
                 ToolTip.visible: hovered && !appearanceMenu.visible

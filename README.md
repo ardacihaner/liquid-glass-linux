@@ -11,6 +11,28 @@ floating over a scrolling view). Glass over the desktop and other windows needs 
 see [docs/research.md](docs/research.md) and
 [research/ext-background-effect/](research/ext-background-effect/README.md).
 
+<p align="center">
+  <img src="docs/screenshots/gallery.png" width="880"
+       alt="Photo gallery with a glass tab bar, a glass search button, glass toolbar buttons and a glass lens over the photos">
+</p>
+
+## Screenshots
+
+`liquidglass-catalog`, the component catalog laid out as in macOS 26:
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/catalog-glass.png" alt="Glass Controls page: glass and prominent buttons, a glass tab bar and search button over a picture, next to a floating glass sidebar"></td>
+    <td><img src="docs/screenshots/catalog-materials-dark.png" alt="Materials page in dark mode: a regular and a clear glass lens refracting text and a picture"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/catalog-sheet.png" alt="Sheet with a form: text field, pop-up buttons, switch and Cancel and Add buttons"></td>
+    <td><img src="docs/screenshots/catalog-lists-dark.png" alt="Lists page in dark mode: grouped list with icons and switches, and a selectable list"></td>
+  </tr>
+</table>
+
+All screenshots come from `scripts/readme-screenshots.sh`.
+
 ## Build and run
 
 Needs Qt 6.5 or later (Quick, QuickControls2, Widgets) and its `qsb` tool. On Fedora that means
@@ -178,6 +200,13 @@ turn into glass while pressed, segmented tab bars, overlay scroll bars, and menu
 lists, tool tips and dialogs on frosted glass over the window's content. It follows the system's
 light or dark setting.
 
+<table>
+  <tr>
+    <td><img src="docs/screenshots/controls.png" alt="Qt Quick Controls style in light mode: buttons, check boxes, switches, sliders, text fields and a list"></td>
+    <td><img src="docs/screenshots/controls-dark-menu.png" alt="Qt Quick Controls style in dark mode with an open glass menu"></td>
+  </tr>
+</table>
+
 ```cpp
 LiquidGlass::setup(&engine);                       // selects it
 QQuickStyle::setStyle("LiquidGlass.Controls");     // or by hand
@@ -211,6 +240,13 @@ liquid-glass status
 ```
 
 `--fonts-only` (`run`, `add`, `enable`) changes only the fonts.
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/kcalc.png" alt="KCalc with the Liquid Glass widget style"></td>
+    <td><img src="docs/screenshots/kcalc-dark.png" alt="KCalc with the Liquid Glass widget style in dark mode"></td>
+  </tr>
+</table>
 
 - **Widget style:** `liquidglass`, a Qt Widgets style over Fusion with Apple's colours: capsule
   buttons, raised capsules for toolbar buttons, rounded fields, combo boxes and spin boxes, Apple
@@ -305,7 +341,9 @@ MIT, see [LICENSE](LICENSE). Third-party parts keep their own licences:
   ([Inter-LICENSE.txt](src/LiquidGlass/fonts/Inter-LICENSE.txt)).
 - Wayland protocol files in `research/ext-background-effect/poc/protocols`: the licences in
   their headers (MIT and HPND).
-- The wallpaper in the research screenshots: LGPL-3.0 (see the research notes).
+- Pictures in the screenshots: KDE wallpapers from
+  [plasma-workspace-wallpapers](https://invent.kde.org/plasma/plasma-workspace-wallpapers)
+  (LGPL-3.0): Cascade, Canopée, Opal and Kokkini by Ken Vermette; Colorful Cups by Dmitri Popov.
 
 ## Trademarks
 

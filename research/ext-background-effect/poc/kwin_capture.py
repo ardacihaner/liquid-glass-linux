@@ -3,6 +3,7 @@
 
 Usage:
   kwin_capture.py workspace OUT.png [--native]
+  kwin_capture.py window OUT.png       # the active window, with its decoration
   kwin_capture.py area X Y W H OUT.png [--repeat N]   # also prints the latency
 
 `area` is what a glass client would have to do to see the pixels behind itself on
@@ -55,6 +56,11 @@ def main():
     a = sys.argv[1:]
     if len(a) >= 2 and a[0] == "workspace":
         img = capture("CaptureWorkspace", [], {"native-resolution": "--native" in a})
+        img.save(a[1])
+        print(f"Saved {a[1]} ({img.width}x{img.height})")
+    elif len(a) >= 2 and a[0] == "window":
+        img = capture("CaptureActiveWindow", [], {"include-decoration": True, "include-shadow": False,
+                                                  "native-resolution": True})
         img.save(a[1])
         print(f"Saved {a[1]} ({img.width}x{img.height})")
     elif len(a) >= 6 and a[0] == "area":

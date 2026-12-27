@@ -67,7 +67,7 @@ ApplicationWindow {
                         MenuItem { text: qsTr("Date Modified"); checkable: true }
                     }
                     MenuSeparator { }
-                    MenuItem { text: qsTr("Move to Trash"); onTriggered: trashDialog.open() }
+                    MenuItem { text: qsTr("Move to Trash…"); onTriggered: trashDialog.open() }
                 }
             }
         }
@@ -151,6 +151,16 @@ ApplicationWindow {
                         radius: 18
                         visible: false
                         layer.enabled: true
+                    }
+                    // Scrim, so the title stays legible over light parts of the image.
+                    Rectangle {
+                        anchors.fill: parent
+                        radius: 18
+                        gradient: Gradient {
+                            orientation: Gradient.Horizontal
+                            GradientStop { position: 0; color: Qt.rgba(0, 0, 0, 0.38) }
+                            GradientStop { position: 0.65; color: Qt.rgba(0, 0, 0, 0) }
+                        }
                     }
                     Column {
                         anchors.left: parent.left
